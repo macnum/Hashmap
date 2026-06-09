@@ -143,3 +143,29 @@ console.log(test.length());
 console.log(test.capacity);
 test.set('jacket', 'black');
 console.log(test.values());
+
+class HashSet extends HashMap {
+	constructor() {
+		super();
+	}
+	set(key) {
+		super.set(key, true);
+	}
+	values() {
+		throw new Error('HashSet does not support values()');
+	}
+	entries() {
+		throw new Error('HashSet does not support entries()');
+	}
+}
+const test1 = new HashSet();
+test1.set('apple');
+test1.set('banana');
+test1.set('carrot');
+test1.set('dog');
+test1.set('elephant');
+// console.log(test1.values());
+// console.log(test1.entries());
+console.log(test1.get('banana'));
+console.log(test1.has('dog'));
+console.log(test1.keys());
